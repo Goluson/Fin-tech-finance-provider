@@ -13,5 +13,5 @@ await User.findOneAndUpdate(
   { email, passwordHash: await bcrypt.hash(password, 12), role: 'ADMIN', companyName: process.env.ADMIN_COMPANY || 'Finance Team' },
   { upsert: true, new: true, setDefaultsOnInsert: true }
 );
-console.log(`Admin ready -> email: ${email}  password: ${password}`);
+console.log(`Admin ready -> email: ${email}`);
 await mongoose.disconnect();

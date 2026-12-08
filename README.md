@@ -31,6 +31,18 @@ npm run build
 npm start        # open http://localhost:5000
 ```
 
+## Deploy on Render
+
+This repository includes a Render Blueprint in `render.yaml`. It builds the React app and starts the Express server as one web service. A paid Render plan is required for the persistent disk that keeps uploaded PDFs across deploys.
+
+1. Create a MongoDB Atlas database and database user. In Atlas Network Access, allow the Render service's outbound IP addresses. Use `0.0.0.0/0` only if you accept the wider network exposure and use a strong database password.
+2. In Render, choose **New → Blueprint** and connect this repository's `main` branch.
+3. During setup, provide `MONGO_URI`, `ADMIN_EMAIL`, and a strong `ADMIN_PASSWORD`. Render generates `JWT_SECRET`; do not copy production secrets into the repository or chat.
+4. After the first deploy is live, open the service Shell and run `npm run seed` once to create the admin account. Running it again resets that account's password to the configured `ADMIN_PASSWORD`.
+5. Open the Render service URL. Check `<service-url>/api/health`; it should report `"status":"ok"` and `"db":"connected"`.
+
+The Blueprint mounts a 1 GB persistent disk at `server/uploads` and runs one service instance. Keep the service at one instance while using local disk storage. Back up uploaded documents and the Atlas database regularly.
+
 ## 3. How to use
 
 1. Open the app, choose **Supplier sign up**, create an account.
