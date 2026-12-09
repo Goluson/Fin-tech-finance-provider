@@ -90,7 +90,7 @@ postman/    collection
 ## 7. Notes
 
 - Roles live only in MongoDB. Public sign-up can never create an admin.
-- PDFs sit in `server/uploads` and are only served through the authenticated endpoint. For production
+- - PDFs sit in `server/uploads` and are only served through the authenticated endpoint. For production hosting with several instances or no paid disk, move them to private object storage (S3 or Cloudflare R2) and serve them through the same authenticated endpoint using short-lived signed URLs; back up the bucket and the Atlas database regularly.
   hosting with several servers, swap the storage in `middleware/upload.js` for S3 or similar.
 - Amounts are stored as numbers rounded to 2 decimals. For real money, move to integer minor units.
 - Not included (add before going live): email verification, password reset, audit log, tests.
